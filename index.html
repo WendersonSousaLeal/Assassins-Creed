@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assassin's Creed Games</title>
+    <link rel="stylesheet" href="styles.css">
+
+  <!-- Favicon -->
+    <link id="favicon" rel="icon" href="">
+
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a10ef893-7041-47dd-8c46-b6ffa59c109b/d6j2n6m-55d42b2b-9f83-4646-b518-31774dde3d25.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9hMTBlZjg5My03MDQxLTQ3ZGQtOGM0Ni1iNmZmYTU5YzEwOWIvZDZqMm42bS01NWQ0MmIyYi05ZjgzLTQ2NDYtYjUxOC0zMTc3NGRkZTNkMjUuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.cDYYmp758GoyVhNIQ6Snj2IccsxSPo2PH3N5pZyA9zE" alt="Carregando...">
+    </div>
+
+    <!-- Header / Menu -->
+    <header>
+        <h1>Assassin's Creed</h1>
+        <button id="menuToggle">☰</button>
+        <nav id="navMenu">
+            <ul>
+                <li><a href="#gamesContainer">Jogos</a></li>
+                <li><button id="toggleTheme">🌙 Modo Escuro/Claro</button></li>
+                <li><button id="musicBtn">🔇 Música: OFF</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Música de fundo -->
+    <audio id="bgMusic" loop>
+        <source src="https://lambda.vgmtreasurechest.com/soundtracks/assassin-s-creed-unity-2014-original-soundtrack/bwdccdks/01.%20Unity.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Container de jogos -->
+    <main id="gamesContainer" class="games-container">
+        <!-- Cards serão gerados pelo JS -->
+    </main>
+
+    <!-- Modal de detalhes do jogo -->
+    <div id="gameModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal" class="close">&times;</span>
+            <h2 class="modal-title"></h2>
+            <img class="modal-image" src="" alt="">
+            <p class="modal-description"></p>
+            <h3>Personagens</h3>
+            <ul class="modal-characters"></ul>
+            <h3>Vilões</h3>
+            <ul class="modal-villains"></ul>
+            <h3>Mapas</h3>
+            <ul class="modal-maps"></ul>
+            <h3>Easter Eggs</h3>
+            <ul class="modal-eastereggs"></ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

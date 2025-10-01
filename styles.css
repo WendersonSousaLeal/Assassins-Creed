@@ -1,0 +1,121 @@
+/* ===== Geral ===== */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+    color: #222;
+    transition: background-color 0.5s, color 0.5s;
+}
+body.dark {
+    background-color: #121212;
+    color: #eee;
+}
+
+/* ===== Preloader ===== */
+#preloader {
+    position: fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#000;
+    z-index:1000;
+    animation: fadeIn 1s ease;
+}
+#preloader.hidden { opacity:0; transition: opacity 0.6s; }
+
+/* ===== Header ===== */
+header {
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    background:#111;
+    color:#fff;
+    padding:10px 20px;
+    position: sticky;
+    top:0;
+    z-index:999;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+header h1 { margin:0; font-family: 'Georgia', serif; font-weight: bold; letter-spacing: 2px;}
+header button { margin-left:10px; font-size:1rem;}
+nav ul { list-style:none; margin:0; padding:0; display:flex; gap:10px; }
+nav ul li { display:inline-block; }
+nav ul li a, nav ul li button { color:#fff; text-decoration:none; background:none; border:none; cursor:pointer; font-size:1rem; transition: color 0.3s; }
+nav ul li button:hover, nav ul li a:hover { color: #f39c12; }
+
+/* Menu mobile */
+#menuToggle { display:none; }
+@media(max-width:768px){
+    #menuToggle { display:block; }
+    nav { display:none; flex-direction: column; background:#111; position:absolute; top:50px; right:0; padding:10px; border-radius:5px; transition: all 0.3s; }
+    nav.open { display:flex; }
+}
+
+/* ===== Container de jogos ===== */
+.games-container {
+    display:grid;
+    grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+    gap:25px;
+    padding:20px;
+}
+.game-card {
+    background:#1f1f1f;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+    cursor:pointer;
+    position: relative;
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+body:not(.dark) .game-card { background:#fff; }
+.game-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow:0 10px 25px rgba(0,0,0,0.7);
+}
+.game-card img {
+    width:100%;
+    display:block;
+    transition: transform 0.4s;
+}
+.game-card:hover img { transform: scale(1.05); }
+.game-card h3 { margin:10px; font-size:1.3rem; font-weight:bold; }
+.game-card p { margin:0 10px 15px; font-size:0.95rem; color:#ccc; }
+body:not(.dark) .game-card p { color:#333; }
+
+/* ===== Modal ===== */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; opacity:0; transition: opacity 0.5s; z-index:1001; }
+.modal.show { display:flex; }
+.modal.visible { opacity:1; }
+.modal-content { background:#222; padding:25px; border-radius:15px; max-width:850px; width:90%; max-height:90%; overflow-y:auto; position:relative; animation: modalFade 0.5s ease; }
+body:not(.dark) .modal-content { background:#fff; color:#222; }
+.modal-content img { width:100%; max-height:350px; object-fit:cover; border-radius:10px; margin-bottom:15px; }
+.close { position:absolute; top:15px; right:20px; font-size:2.2rem; cursor:pointer; transition: color 0.3s; }
+.close:hover { color:#f39c12; }
+
+/* ===== Listas ===== */
+.modal-content ul { list-style: disc; padding-left:20px; margin-bottom:15px; }
+.modal-content h3 { margin-top:20px; font-family:'Georgia', serif; color:#f39c12; }
+
+/* ===== Animações ===== */
+.fade-in { animation: fadeIn 0.8s ease; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@keyframes modalFade { from {opacity:0; transform: translateY(-20px);} to {opacity:1; transform:translateY(0);} }
+
+/* ===== Hover efeito banner nos cards ===== */
+.game-card::after {
+    content:'Clique para detalhes';
+    position:absolute;
+    bottom:0; left:0; width:100%;
+    text-align:center; padding:10px;
+    background:rgba(0,0,0,0.6);
+    color:#fff; font-weight:bold;
+    opacity:0; transition: opacity 0.3s;
+    border-bottom-left-radius:15px; border-bottom-right-radius:15px;
+}
+.game-card:hover::after { opacity:1; }
+
+/* ===== Scroll suave ===== */
+html { scroll-behavior: smooth; }
